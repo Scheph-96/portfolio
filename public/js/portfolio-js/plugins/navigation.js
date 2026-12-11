@@ -32,8 +32,7 @@ function contentHandlerOnRawCode(pageContent) {
     mainContentContainer.scrollTop = 0;
 
     const path = window.location.pathname;
-
-    console.log('THE PATH FOR RAW CODE: ', path);
+    
     if (path === routes().orderSuccess.addressBarUrl || path === routes().reviewSuccess.addressBarUrl) {
         proceedAfterOrder();
     }
@@ -46,10 +45,8 @@ function contentHandlerOnRawCode(pageContent) {
  * this functioon is called in the file main.js (the first file called when the website is reload)
  * 
  */
-function contentHandlerOnEvent() {
-    console.log("CONTENT HANDLER ON EVENT");
-    mainContentContainer.addEventListener('file-loaded', (e) => {
-        console.log('IN MAIN CONTAINER FILE LOADED');
+function contentHandlerOnEvent() {    
+    mainContentContainer.addEventListener('file-loaded', (e) => {        
         const path = window.location.pathname;
 
         mainContentContainer.innerHTML = e.detail.data;
@@ -63,19 +60,6 @@ function contentHandlerOnEvent() {
         } else if (path.includes('/review/')) {
             reviewDependenciesMain();
         }
-        // if (!splittedPath) {
-        //     orderPageHandler();
-        //     return;
-        // }
-
-        // switch (splittedPath[splittedPath.length - 1]) {
-        //     case value:
-
-        //         break;
-
-        //     default:
-        //         break;
-        // }
     });
 }
 

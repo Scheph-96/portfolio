@@ -23,10 +23,8 @@ export class AjaxRequest {
             // 3: processing request
             // 4: request finished and response is ready
 
-            // when user want to signal the end of the request and send the response through an event 
-            console.log(`THE NODE: ${node}`);
-            if (this.#xhttp.readyState === 4 && this.#xhttp.status === 200 && !node) {
-                console.log("THE DONE EVENT!!!!!!!!!!!!!!!!!");
+            // when user want to signal the end of the request and send the response through an event             
+            if (this.#xhttp.readyState === 4 && this.#xhttp.status === 200 && !node) {                
                 eventTarget.dispatchEvent(new CustomEvent('file-loaded', { detail: { data: this.#xhttp.responseText } }));
                 this.#xhttp.onreadystatechange = null;
                 // when user want to directly load the request response in the destination node
@@ -53,26 +51,20 @@ export class AjaxRequest {
         return new Promise((resolve, reject) => {
             this.#query('GET', null, url, this.#xhttp, () => {
                 try {
-                    if (this.#xhttp.status.toString().startsWith(20)) {
-                        console.log("THA RESPONSE: ", this.#xhttp.responseText);
-                        console.log("THE PARSED ATTRIBUTE: ", JSON.parse(this.#xhttp.responseText));
+                    if (this.#xhttp.status.toString().startsWith(20)) {                                                
                         resolve(JSON.parse(this.#xhttp.responseText));
-                    } else {
-                        console.log('REJECT!!!');
-                        console.log(JSON.parse(this.#xhttp.responseText));
+                    } else {                                                
                         reject({ status: this.#xhttp.status, error: `Unable to load ressource:: status: ${this.#xhttp.status}`, errorData: JSON.parse(this.#xhttp.responseText) });
                     
                     }
-                } catch (err) {
-                    console.log("THE REJECTION ERROR: ", err);
+                } catch (err) {                    
                     reject({
                         error: `Unable to load ressource::${err.message}`, errorData: JSON.parse({
                             type: 'danger',
                             message: 'Unknown error',
                         })
                     });
-                } finally {
-                    console.log("LOAD ENDPOINT FINALLY BLOCK");
+                } finally {                    
                     // Remove the ajax request listener to avoid conflict
                     this.#xhttp.onload = null;
                 }
@@ -82,18 +74,12 @@ export class AjaxRequest {
     }
 
     submitForm(url, data) {
-        return new Promise((resolve, reject) => {
-            console.log(1);
+        return new Promise((resolve, reject) => {            
             this.#query('POST', data, url, this.#xhttp, () => {
-                try {
-                    console.log('POST: ', this.#xhttp.status);
-                    if (this.#xhttp.status.toString().startsWith(20)) {
-                        console.log("THA RESPONSE: ", this.#xhttp.responseText);
-                        console.log("THE PARSED ATTRIBUTE: ", JSON.parse(this.#xhttp.responseText));
+                try {                    
+                    if (this.#xhttp.status.toString().startsWith(20)) {                                                
                         resolve(JSON.parse(this.#xhttp.responseText));
-                    } else {
-                        console.log('REJECT!!!');
-                        console.log(JSON.parse(this.#xhttp.responseText));
+                    } else {                                                
                         reject({ status: this.#xhttp.status, error: `Unable to load ressource:: status: ${this.#xhttp.status}`, errorData: JSON.parse(this.#xhttp.responseText) });
                     }
                 } catch (err) {
@@ -103,8 +89,7 @@ export class AjaxRequest {
                             message: 'Unknown error',
                         })
                     });
-                } finally {
-                    console.log("SUBMIT FORM FINALLY BLOCK");
+                } finally {                    
                     // Remove the ajax request listener to avoid conflict
                     this.#xhttp.onload = null;
                 }
@@ -116,19 +101,13 @@ export class AjaxRequest {
 
 
     #query(method, data, url, xhttp, logics) {
-        // this.#xhttp.setRequestHeader('Content-Type', "")
-        xhttp.onload = logics;
-        console.log(2);
+        xhttp.onload = logics;        
 
-        xhttp.open(method, url);
-        console.log(3);
+        xhttp.open(method, url);        
 
-        if (data) {
-            console.log(4);
-            console.log('FORM DATA AJAX REQ: ', data);
+        if (data) {                        
             xhttp.send(data);
-        } else {
-            console.log(5);
+        } else {            
             xhttp.send();
         }
     }

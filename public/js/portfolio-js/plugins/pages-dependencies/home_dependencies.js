@@ -10,18 +10,12 @@ let ajaxRequest = new AjaxRequest();
 function swiper() {
   var swiper = new Swiper(".mySwiper", {
     slidesPerView: 'auto',
-    // slidesPerView: 3,
     cssWidthAndHeight: true,
     spaceBetween: 20,
-    // centeredSlides: true,
     grabCursor: true,
     initialSlide: 0,
     speed: 1000,
     loop: true,
-    // autoplay: {
-    //     delay: 3000,
-    //     disableOnInteraction: false,
-    // },
     pagination: {
       el: ".swiper-pagination",
       clickable: true,
@@ -119,14 +113,6 @@ function showMoreOfExperience() {
   }, { once: true });
 }
 
-// function showMoreOfRecommendation() {
-//   const moreRecommendation = document.querySelector('.all-recommendations');
-
-//   moreRecommendation.addEventListener('click', () => {
-//     customPushState('', '', '/recommendations');
-//   }, { once: true })
-// }
-
 function contactFormHandler() {
   const contactForm = document.getElementById('contact-form');
   const submitButton = document.getElementById('submit-button');
@@ -164,7 +150,6 @@ function contactFormHandler() {
             }
           })
           .catch((error) => {
-            console.log(error);
             
             if (error.status === 404) {
               alertToast(error.errorData.type, error.errorData.message);
@@ -183,7 +168,6 @@ function contactFormHandler() {
             submitButton.value = "send message";
 
           });
-        // }, 5000);
 
       }
 
@@ -194,12 +178,9 @@ function contactFormHandler() {
 
 function homeDependencieMain() {
   swiper();
-  // orderPageHandler();
   workSwipe();
   workMenuHandler();
-  // openImage();
   showMoreOfExperience();
-  // showMoreOfRecommendation();
   contactFormHandler();
 }
 

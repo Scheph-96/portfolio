@@ -1,5 +1,3 @@
-// import { AjaxRequest } from '../../tools/ajax_req.tool.js';
-// import { appConfig } from '../../../dependencies.js';
 import { getCssRule, removeCssPropertyFromRule } from "../../tools/util.js";
 import { customReplaceState } from "../../tools/route_loader.tool.js"
 
@@ -10,9 +8,6 @@ const profileDetailShortcut = document.querySelector('.profile-details-shortcut'
 const profileDetailShadow = document.querySelector('.profile-details-shadow');
 const profileDetailShortcutIcon = document.querySelector('.bxs-user-circle');
 const workFilterShortcutIcon = document.querySelector('.bx-dots-vertical-rounded');
-// const moreLanguagesBtn = document.querySelector('.more-languages-btn');
-// const programmingLanguage = document.querySelector('.programming-language');
-// const moreLanguages = document.querySelector('.more-languages');
 const main = document.querySelector('main');
 const mainFirstDiv = document.querySelector('main > div');
 const expandCollapseButton = document.querySelector('.main-content .collapse-expand-sidebar');
@@ -27,13 +22,11 @@ function profilHandler() {
     profileDetailShortcut.addEventListener('click', () => {
         profileDetails.style.transform = 'translateX(0px)';
         profileDetailShadow.classList.add('show');
-        // profileDetailShortcut.classList.add('hide');
     });
 
     profileDetailShadow.addEventListener('click', () => {
         profileDetails.style.transform = '';
         profileDetailShadow.classList.remove('show');
-        // profileDetailShortcut.classList.remove('hide');
     });
 
     expandCollapseButton.addEventListener('click', () => {
@@ -65,20 +58,6 @@ function profilHandler() {
     });
 }
 
-// function programmingLanguageHandler() {
-//     moreLanguagesBtn.addEventListener('click', () => {
-//         programmingLanguage.style.maxHeight = '400px';
-//         moreLanguagesBtn.style.display = 'none';
-//     }, false);
-
-//     document.addEventListener('click', (event) => {
-//         if (!programmingLanguage.contains(event.target)) {
-//             programmingLanguage.style.maxHeight = '';
-//             moreLanguagesBtn.style.display = '';
-//         }
-//     }, true);
-// }
-
 function proceedAfterOrder() {
     const proceedBtn = document.querySelector('.proceed-after-order-button');
     proceedBtn.addEventListener('click', () => {
@@ -89,6 +68,5 @@ function proceedAfterOrder() {
 
 export {
     profilHandler as profile,
-    // programmingLanguageHandler as moreProgrammingLanguage,
     proceedAfterOrder,
 }

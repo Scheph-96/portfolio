@@ -10,7 +10,6 @@ function routes(param=null) {
         },
         orderSuccess: {
             addressBarUrl: '/order-success',
-            // pageUrl: '/load-order-success/order-success'
         },
         moreWork: {
             addressBarUrl: '/works/'+param,
